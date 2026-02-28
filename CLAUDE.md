@@ -223,3 +223,21 @@ cat dashboards/dashboard-name.json | jq .
 # Check exporter is returning metrics
 curl http://localhost:PORT/metrics
 ```
+
+## Implementation Status
+
+### Completed: Phase 1 - Base Infrastructure (2026-02-28)
+
+The following components are currently configured and running:
+
+**Services:**
+- Prometheus at http://localhost:9090 (scraping itself)
+- Grafana at http://localhost:3000 (admin/admin)
+
+**Configuration:**
+- Prometheus datasource auto-provisioned in Grafana
+- Dashboard provisioning configured (pointing to `dashboards/` directory)
+- Directory structure in place for future exporters and dashboards
+
+**Next Phase:**
+Phase 2 will add Node Exporter for physical server monitoring. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for details.
