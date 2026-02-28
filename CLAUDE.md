@@ -32,13 +32,13 @@ Homelab Devices → Exporters → Prometheus → Grafana Dashboard
 ### Start All Services
 
 ```bash
-podman-compose up -d
+podman compose up -d
 ```
 
 ### Stop All Services
 
 ```bash
-podman-compose down
+podman compose down
 ```
 
 ### Access Services
@@ -50,19 +50,19 @@ podman-compose down
 
 ```bash
 # All services
-podman-compose logs -f
+podman compose logs -f
 
 # Specific service
-podman-compose logs -f grafana
-podman-compose logs -f prometheus
+podman compose logs -f grafana
+podman compose logs -f prometheus
 ```
 
 ### Restart After Configuration Changes
 
 ```bash
 # Restart specific service
-podman-compose restart prometheus
-podman-compose restart grafana
+podman compose restart prometheus
+podman compose restart grafana
 
 # Reload Prometheus config without restart
 podman exec mission-control-prometheus kill -HUP 1
@@ -74,7 +74,7 @@ podman exec mission-control-prometheus kill -HUP 1
 
 1. Add exporter service to `compose.yaml`
 2. Add scrape config to `prometheus/prometheus.yml` under `scrape_configs:`
-3. Restart Prometheus: `podman-compose restart prometheus`
+3. Restart Prometheus: `podman compose restart prometheus`
 4. Verify target in Prometheus UI: http://localhost:9090/targets
 
 ### Creating/Editing Grafana Dashboards
@@ -127,7 +127,7 @@ mission-control/
 
 ### Container Runtime
 
-- **Use Podman**: All container commands use `podman` and `podman-compose`
+- **Use Podman**: All container commands use `podman` and `podman compose`
 - **OCI Standards**: Use `Containerfile` (not Dockerfile) and `compose.yaml` (not docker-compose.yml)
 - **Rootless Mode**: Services run rootless unless privileged access required (e.g., node-exporter)
 
@@ -198,7 +198,7 @@ Podman volumes for persistent data:
 
 ```bash
 # Check Prometheus logs
-podman-compose logs prometheus
+podman compose logs prometheus
 
 # Verify target accessibility from Prometheus container
 podman exec mission-control-prometheus wget -O- http://target:port/metrics
@@ -208,7 +208,7 @@ podman exec mission-control-prometheus wget -O- http://target:port/metrics
 
 ```bash
 # Check provisioning logs
-podman-compose logs grafana | grep -i provision
+podman compose logs grafana | grep -i provision
 
 # Verify dashboard JSON syntax
 cat dashboards/dashboard-name.json | jq .

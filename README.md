@@ -6,7 +6,7 @@ A cinematic-style monitoring dashboard for homelab rack infrastructure with rota
 
 ### Prerequisites
 
-- Podman and podman-compose installed
+- Podman and podman compose installed
 - Git
 
 ### Initial Setup
@@ -19,7 +19,7 @@ A cinematic-style monitoring dashboard for homelab rack infrastructure with rota
 
 2. Start the stack:
    ```bash
-   podman-compose up -d
+   podman compose up -d
    ```
 
 3. Access the services:
